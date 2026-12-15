@@ -118,7 +118,54 @@ During the next 2–4 working days, keep an eye on the portal to check the statu
 
 Once your application is approved, you'll see the result like `Registration 20261111111111`. Head over to https://portal.registryagency.bg/CR/en/Reports/VerificationPersonOrg and search for your company. UIC/PIC is the company code [9]. 
 
-Head to your bank to convert `Accumulation Account` to `Current Account` [8]. Your company is now ready.
+Head to your bank to convert `Accumulation Account` to `Current Account` [8]. After signing a stack of papers, you will receive online banking access, Visa or Mastercard and an IBAN. Your company is now ready.
+
+#### First operational day
+
+Now it's time to register yourself as a self-insured person [10] with the National Revenue Agency [11]. You must do this within 7 days of the day you start working as the owner.
+
+The NRA portal signs documents with a Java Web Start component, so first install **OpenWebStart** from [https://openwebstart.com/download/](https://openwebstart.com/download/).
+
+Go to [https://portal.nra.bg/profile](https://portal.nra.bg/profile) and log in using your Qualified Digital Signature [3]. Find `Приемане на декларация за регистрация на самоосигуряващо се лице №818` and click `Подаване`.
+
+Fill in the form:
+- In `Идентификационен номер ЮЛ/ЕТ` enter your company's UIC [9]
+- In `Упражнявам дейност като` select `Собственик на ЕООД` and today's date
+- In `Заявявам, че ще се осигурявам за:` check `инвалидност поради общо заболяване, за старост и за смърт`. This is the minimal package: pension and health insurance, without paid sick leave or maternity benefits.
+
+Once you submit, the portal will download a `stampitls.jnlp` file. Open it with OpenWebStart and click `Run`. The signing component runs in the background without its own window, so don't worry if OpenWebStart opens and disappears. When asked for the PKCS#11 library, point it to `/usr/lib/libIDPrimePKCS11.so`, then pick your certificate and enter your PIN.
+
+On the portal you'll see `верификацията премина успешно`. To double-check, open `Подадени данни за Декларация за регистрация на самоосигуряващо се лице`, where your `Декларация за регистрация на самоосигуряващо се лице` should now be listed.
+
+**Note:** the NRA links you to your company by your ЛНЧ [12]. If the Commercial Register knows you only by your date of birth and passport, the NRA may reject your declaration, so ask them to add your company. Go to [https://edelivery.egov.bg](https://edelivery.egov.bg) and log in with your Qualified Digital Signature [3]. Click `Create a new message to be delivered` and prepare a message using this template:
+```
+Recipient: 	НАЦИОНАЛНА АГЕНЦИЯ ЗА ПРИХОДИТЕ
+Title: 	Декларация за регистрация на самоосигуряващо се лице
+Съдържание:
+Уважаеми служители на НАП,
+аз подадох в срок по електронен път Декларация за регистрация на самоосигуряващо се лице като едноличен собственик на капитала и управител на COMPANY_NAME_BG ЕООД, ЕИК COMPANY_UIC, с начална дата на дейността __.__.__ г. Декларацията беше отхвърлена с мотив, че няма връзка между ЕИК на осигурителя и лицето. Причината е, че в Търговския регистър съм вписан с дата на раждане и държава, а не с ЛНЧ. Видно от приложеното актуално състояние, аз съм едноличен собственик и управител на дружеството.
+Моля, подадената от мен декларация с Вх. № ______________ / __.__.____ г. да бъде приета и обработена, както и да ме уведомите как да подавам декларация образец 1 и да заплащам осигурителните вноски, докато данните в Търговския регистър не бъдат актуализирани.
+
+С уважение,
+FIRST_NAME_BG LAST_NAME_BG
+ЛНЧ LNCH
+```
+Print to PDF and attach two files to the message: company status from https://portal.registryagency.bg/CR/en/Reports/VerificationPersonOrg and the "Резултат от обработка" email. Send. During the next 1–2 working days you will receive a notification. Check that your company is listed in your profile on the NRA portal.
+
+From now on, pay your social security by the 25th of each month for the previous month.
+
+## Paying social security
+
+As the owner working in your company, you pay your own social security contributions as a self-insured person [10]. Use the calculator [Калкулатор за самоосигуряващо се лице (СОЛ)](https://trzto.me/kalkulator-sol-2026) to check the amount. For an incomplete month, the amount is proportional to the days you worked.
+
+Generate the `Декларация № 1` file: run `python3 nap-declaration1.py`. Your details are read from `defs.local.typ`. Press Enter to accept a default, or type a value. The file `Empl2021_<UIC>.txt` is written to the current directory.
+
+Go to [https://portal.nra.bg](https://portal.nra.bg), log in with your Qualified Digital Signature [3]. Switch to the company profile. Open menu `Осигуряване и трудови договори`, `Приемане на Декларация образец № 1`. Check `Няма основание за подаване на Декларация обр. № 6`, attach the `.txt` file, submit. Wait for the "Резултат от обработка" email notification. Then switch to the personal profile. Choose `Справка за задълженията с възможност за извършване на плащания № 646`. You will see 3 items:
+`Осигурителни вноски ДОО`, `Осигурителни вноски НЗОК`, `Осигурителни вноски и свързани с тях наказателни лихви за ДЗПО`. Pay from your personal card using the `виртуален ПОС` option. Repeat every month.
+
+## Adding funds
+
+If your company needs more money for its operations, transfer the money from your personal account to the company's `Current Account` [8] with the description `Допълнителна парична вноска по чл. 134 от ТЗ`.
 
 ## Invoicing
 
@@ -137,3 +184,6 @@ Head to your bank to convert `Accumulation Account` to `Current Account` [8]. Yo
 7. Платежно нареждане за кредитен превод: Payment order for credit transfer
 8. Разплащателна сметка: Current Account
 9. Единен Идентификационен Код (ЕИК/ПИК): Unique Identification Code of the company
+10. Самоосигуряващо се лице (СОЛ): Self-insured person
+11. Национална агенция за приходите (НАП): National Revenue Agency (NRA)
+12. Личен номер на чужденец (ЛНЧ): Personal Number of a Foreigner

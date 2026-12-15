@@ -1,3 +1,5 @@
 .idea/
 *.local.typ
 *.pdf
+*.txt
+__pycache__
