@@ -158,7 +158,7 @@ From now on, pay your social security by the 25th of each month for the previous
 
 As the owner working in your company, you pay your own social security contributions as a self-insured person [10]. Use the calculator [Калкулатор за самоосигуряващо се лице (СОЛ)](https://trzto.me/kalkulator-sol-2026) to check the amount. For an incomplete month, the amount is proportional to the days you worked.
 
-Generate the `Декларация № 1` file: run `python3 nap-declaration1.py`. Your details are read from `defs.local.typ`. Press Enter to accept a default, or type a value. The file `Empl2021_<UIC>.txt` is written to the current directory.
+Generate the `Декларация № 1` file: run `python3 nap-declaration1.py`. Your details are read from `defs.local.typ`. Press Enter to accept a default, or type a value. The file `Empl2021_<UIC>.txt` is written to the current directory. Alternatively, you can use the Windows application downloaded from https://nra.bg/wps/portal/nra/Programni-produkti.
 
 Go to [https://portal.nra.bg](https://portal.nra.bg), log in with your Qualified Digital Signature [3]. Switch to the company profile. Open menu `Осигуряване и трудови договори`, `Приемане на Декларация образец № 1`. Check `Няма основание за подаване на Декларация обр. № 6`, attach the `.txt` file, submit. Wait for the "Резултат от обработка" email notification. Then switch to the personal profile. Choose `Справка за задълженията с възможност за извършване на плащания № 646`. You will see 3 items:
 `Осигурителни вноски ДОО`, `Осигурителни вноски НЗОК`, `Осигурителни вноски и свързани с тях наказателни лихви за ДЗПО`. Pay from your personal card using the `виртуален ПОС` option. Repeat every month.
